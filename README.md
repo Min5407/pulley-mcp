@@ -12,13 +12,13 @@ npm run dev
 Streamable HTTP 엔드포인트:
 
 ```text
-http://localhost:3000/{token}/mcp
+http://localhost:3000/api/{token}/mcp
 ```
 
-예를 들어 `company-demo` 토큰을 사용할 경우:
+학생 계정의 Pulley Campus access token을 URL 경로에 넣습니다.
 
 ```text
-http://localhost:3000/company-demo/mcp
+http://localhost:3000/api/{access-token}/mcp
 ```
 
 ## Cursor 연결
@@ -29,22 +29,38 @@ http://localhost:3000/company-demo/mcp
 {
   "mcpServers": {
     "pulley": {
-      "url": "http://localhost:3000/company-demo/mcp"
+      "url": "http://localhost:3000/api/{access-token}/mcp"
     }
   }
 }
 ```
 
-연결 후 `echo` 도구를 호출하면 URL에서 받은 `token`과 입력한 `message`를 반환합니다.
+현재 학생용 읽기 도구를 제공합니다.
+
+- `whoami`
+- `get_study_plan`
+- `get_recent_study`
+- `get_learning_status`
+- `get_solved_problems`
+- `get_diagnostic_results`
+- `get_similar_problems`
+- `list_my_pieces`
+- `suggest_next_action`
+
+모든 Pulley Campus API 요청은 MCP URL에서 받은 access token을 Bearer 토큰으로 사용합니다.
+API 주소는 `PULLEY_HTHT_BASE_URL`로 바꿀 수 있으며 기본값은 staging 웹 프록시입니다.
+툴 결과의 화면 이동 링크는 `PULLEY_CAMPUS_WEB_URL`을 기준으로 생성합니다.
 
 ## Vercel 배포
 
 저장소를 Vercel 프로젝트로 연결하면 별도 서버 설정 없이 Next.js 앱으로 배포할 수 있습니다. 배포 후 MCP URL만 다음과 같이 변경합니다.
 
 ```text
-https://your-project.vercel.app/{token}/mcp
+https://your-project.vercel.app/api/{token}/mcp
 ```
 
 ## 보안 주의
 
-현재 구현은 요청된 대로 인증과 토큰 검증을 하지 않습니다. URL의 `token`은 단순히 도구로 전달되는 값이며 접근 제어 수단이 아닙니다. 실제 회사 토큰을 사용하기 전에는 URL이 로그와 모니터링 시스템에 남을 수 있다는 점을 고려하고, 검증 또는 별도 비밀 관리 방식을 추가해야 합니다.
+URL의 토큰은 Pulley Campus API 인증에 직접 사용됩니다. URL은 브라우저 기록, 서버 로그,
+프록시 및 모니터링 시스템에 남을 수 있으므로 운영 환경에서는 표준 OAuth 또는 별도 비밀
+전달 방식을 사용해야 합니다.
